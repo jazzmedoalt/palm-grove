@@ -1,0 +1,45 @@
+media:
+  - name: images
+    label: Site images
+    input: img
+    output: /img
+  - name: gallery
+    label: Gallery
+    input: gallery
+    output: /gallery
+  - name: hero
+    label: Hero rail
+    input: hero-rails
+    output: /hero-rails
+  - name: pdf
+    label: PDFs
+    input: pdf
+    output: /pdf
+
+content:
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - { name: home, label: Home, type: file, path: index.html, format: code }
+      - { name: infant-care, label: Infant Care, type: file, path: infant-care-plano-tx/index.html, format: code }
+      - { name: preschool-programs, label: Preschool Programs, type: file, path: preschool-programs-plano-tx/index.html, format: code }
+      - { name: summer-camps, label: Summer Camps, type: file, path: summer-camps-plano-tx/index.html, format: code }
+      - { name: montessori-classroom, label: Montessori Classroom, type: file, path: montessori-classroom-plano/index.html, format: code }
+      - { name: montessori-curriculum, label: Montessori Curriculum, type: file, path: montessori-curriculum-plano/index.html, format: code }
+      - { name: montessori-philosophy, label: Montessori Philosophy, type: file, path: montessori-education-philosophy-plano/index.html, format: code }
+      - { name: tour-360, label: 360 Tour, type: file, path: 360-tour/index.html, format: code }
+      - { name: faq, label: FAQ, type: file, path: faq/index.html, format: code }
+      - { name: contact, label: Contact Us, type: file, path: Contact-Us/index.html, format: code }
+      - { name: schedule-tour, label: Schedule a Tour, type: file, path: Schedule-Tour/index.html, format: code }
+      - { name: thank-you, label: Thank You, type: file, path: Thank-You/index.html, format: code }
+      - { name: privacy-policy, label: Privacy Policy, type: file, path: privacy-policy/index.html, format: code }
+      - { name: terms, label: Terms and Conditions, type: file, path: terms-and-conditions/index.html, format: code }
+      - { name: nav-foot, label: Navigation and Footer, type: file, path: nav-foot.html, format: code }
+
+  - name: resources
+    label: Resources
+    type: collection
+    path: resources
+    format: code
+    operations: false
