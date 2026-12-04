@@ -1,0 +1,10 @@
+.git
+.gitignore
+.pages.yml
+.DS_Store
+**/.DS_Store
+*.zip
+admin/.data
+Dockerfile
+docker-compose.yml
+.dockerignore

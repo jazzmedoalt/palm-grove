@@ -1,0 +1,27 @@
+/* Sections added from the website editor (/admin): "pgb-" blocks. Fonts come from each page; colours are the site palette. */
+.pgb{padding:72px 24px;background:#fff;color:#4a4a5a}
+.pgb:nth-of-type(even){background:#faf8f5}
+.pgb-inner{max-width:1080px;margin:0 auto}
+.pgb h2{margin:0 0 16px;color:#2d2d42;font-size:clamp(1.6rem,1.1rem + 1.8vw,2.4rem);font-weight:800;line-height:1.2}
+.pgb p{margin:0 0 12px;font-size:1.08rem;line-height:1.7}
+.pgb-text .pgb-inner,.pgb-cta .pgb-inner,.pgb-quote .pgb-inner,.pgb-faq .pgb-inner{max-width:760px}
+.pgb-photo .pgb-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pgb-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:#fdf3e0}
+.pgb-cta{text-align:center;background:#fdf3e0!important}
+.pgb-btn{display:inline-block;margin-top:12px;padding:14px 32px;border-radius:999px;background:#f0a030;color:#2d2d42;font-weight:800;text-decoration:none;transition:background-color .2s}
+.pgb-btn:hover,.pgb-btn:focus-visible{background:#d48a1a}
+.pgb-quote{text-align:center}
+.pgb-quote blockquote{margin:0 0 16px;color:#2d2d42;font-size:clamp(1.25rem,1rem + 1vw,1.7rem);font-weight:700;line-height:1.5}
+.pgb-quote blockquote::before{content:'\201C';display:block;color:#f0a030;font:900 4rem/0.6 Georgia,serif;margin-bottom:12px}
+.pgb-by{color:#6a6a7a;font-weight:700}
+.pgb-faq details{border-bottom:1px solid #eee8e0;padding:4px 0}
+.pgb-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.pgb-faq summary::-webkit-details-marker{display:none}
+.pgb-faq summary::after{content:'+';color:#f0a030;font-size:1.6rem;font-weight:800;line-height:1}
+.pgb-faq details[open] summary::after{content:'\2212'}
+.pgb-faq summary h3{margin:0;color:#2d2d42;font-size:1.1rem;font-weight:800}
+.pgb-faq details p{padding:0 0 12px}
+@media (max-width:760px){
+  .pgb{padding:48px 20px}
+  .pgb-photo .pgb-inner{grid-template-columns:1fr;gap:24px}
+}
