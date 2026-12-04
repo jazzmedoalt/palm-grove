@@ -2,8 +2,11 @@
 declare(strict_types=1);
 
 /* ================= SETTINGS: change these ================= */
-const ADMIN_USER     = 'palmgrove';
-const ADMIN_PASS     = 'N0YmlUXwDdsZ8ZuMlZSu';
+// Prefer host environment (Docker `environment:` / cPanel SetEnv) over the fallback below.
+// The fallback keeps the live site working until the env vars are set; rotate the password there,
+// because the old one is in git history. define() (not const) so getenv() can run.
+define('ADMIN_USER', getenv('PG_ADMIN_USER') ?: 'palmgrove');
+define('ADMIN_PASS', getenv('PG_ADMIN_PASS') ?: 'N0YmlUXwDdsZ8ZuMlZSu');
 const MAX_UPLOAD_MB  = 8;          // largest photo accepted (also capped by the server's PHP upload limit)
 const MAX_PIXELS     = 25000000;   // 25 MP: blocks "image bombs"
 const IDLE_MINUTES   = 30;         // auto sign-out
@@ -11,6 +14,7 @@ const GOOD_MAX_PX    = 2000;       // advice: longest side of a web photo
 const GOOD_MAX_KB    = 500;        // advice: file size of a web photo
 /* ========================================================== */
 
+ini_set('display_errors', '0'); // never leak PHP warnings (file paths, line numbers) into a response, whatever the host php.ini says
 date_default_timezone_set('America/Chicago'); // Plano, TX: times in the change log
 define('SITE_ROOT', realpath(dirname(__DIR__)));
 const DATA_DIR  = __DIR__ . '/.data';
@@ -37,6 +41,7 @@ define('UPLOAD_LIMIT_TXT', round(UPLOAD_LIMIT / 1048576, 1) . ' MB');
 /* ---------- security headers ---------- */
 ob_start(); // PHP warnings (e.g. an over-size POST) must not block headers or redirects
 $nonce = base64_encode(random_bytes(16));
+header_remove('X-Powered-By'); // don't advertise the PHP version
 header("Content-Security-Policy: default-src 'none'; img-src 'self' blob: data:; style-src 'nonce-$nonce' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'nonce-$nonce' 'wasm-unsafe-eval'; frame-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
@@ -1545,6 +1550,7 @@ select:focus{border-color:var(--amber);outline:none}
 @media (hover:none){.side .find kbd{display:none}}
 @media (pointer:coarse){
   .side .side-note a,.uses a,.page-head p a,.b-head p a{display:inline-block;padding:12px 8px;margin:-12px -8px}
+  .sm,.add-btn{min-height:44px} /* touch: full-size tap targets for Copy/Delete/Add and the menu rows */
 }
 @media (max-width:1024px){main{padding:24px 20px 48px}}
 @media (max-width:700px){
